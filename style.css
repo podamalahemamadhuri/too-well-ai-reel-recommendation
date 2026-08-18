@@ -1,0 +1,113 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    background: #f4f6f8;
+    color: #1f2933;
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: auto;
+    padding: 30px 0;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: 32px;
+}
+
+.card,
+.result-card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+fieldset {
+    border: 1px solid #444;
+    padding: 20px;
+}
+
+legend {
+    font-weight: bold;
+    padding: 0 8px;
+}
+
+.reel-option {
+    padding: 15px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.reel-option:hover {
+    background: #f0f4f8;
+}
+
+input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+}
+
+label {
+    cursor: pointer;
+}
+
+button {
+    margin-top: 20px;
+    padding: 14px 22px;
+    font-size: 16px;
+    font-weight: bold;
+    background: #0b5ed7;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover,
+button:focus {
+    background: #084298;
+    outline: 3px solid #222;
+}
+
+.result-item {
+    padding: 12px;
+    margin: 12px 0;
+    border-left: 5px solid #0b5ed7;
+    background: #f8f9fa;
+}
+
+.result-item h3 {
+    margin: 0 0 6px;
+}
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 95%;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .card,
+    .result-card {
+        padding: 15px;
+    }
+
+}

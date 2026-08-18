@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Tech Reels AI Recommendation Agent</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header>
+            <h1>🎓 Tech Reels AI Recommendation Agent</h1>
+
+            <p>
+                Select the Reels a student interacted with.
+                The AI analyzes the overall context and recommends
+                useful technology content.
+            </p>
+        </header>
+
+
+        <section class="card">
+
+            <h2>Select Student's Watched Reels</h2>
+
+            <form method="POST">
+
+                <fieldset>
+                    <legend>
+                        Choose one or more Reels
+                    </legend>
+
+                    {% for reel in reels %}
+
+                    <div class="reel-option">
+
+                        <input
+                            type="checkbox"
+                            id="reel{{ reel.id }}"
+                            name="reels"
+                            value="{{ reel.id }}"
+                            {% if reel.id in selected_ids %}
+                            checked
+                            {% endif %}
+                        >
+
+                        <label for="reel{{ reel.id }}">
+                            <strong>{{ reel.title }}</strong>
+                            <br>
+                            <span>
+                                {{ reel.content }}
+                            </span>
+                        </label>
+
+                    </div>
+
+                    {% endfor %}
+
+                </fieldset>
+
+                <button type="submit">
+                    Analyze Interest & Recommend
+                </button>
+
+            </form>
+
+        </section>
+
+
+        {% if result %}
+
+        <section class="result-card">
+
+            <h2>🤖 AI Recommendation Result</h2>
+
+            <div class="result-item">
+                <h3>CURRENT REEL</h3>
+                <p>{{ result.current_reel }}</p>
+            </div>
+
+            <div class="result-item">
+                <h3>INTEREST DETECTED</h3>
+                <p>{{ result.interest_detected }}</p>
+            </div>
+
+            <div class="result-item">
+                <h3>WHY</h3>
+                <p>{{ result.why }}</p>
+            </div>
+
+            <div class="result-item">
+                <h3>RECOMMENDED TECH REEL</h3>
+                <p>{{ result.recommended_reel }}</p>
+            </div>
+
+            <div class="result-item">
+                <h3>CATEGORY</h3>
+                <p>{{ result.category }}</p>
+            </div>
+
+            <div class="result-item">
+                <h3>WHY THIS RECOMMENDATION</h3>
+                <p>{{ result.why_recommendation }}</p>
+            </div>
+
+            <div class="result-item">
+                <h3>DIFFICULTY</h3>
+                <p>{{ result.difficulty }}</p>
+            </div>
+
+            <div class="result-item">
+                <h3>CONFIDENCE</h3>
+                <p>{{ result.confidence }}</p>
+            </div>
+
+        </section>
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>
